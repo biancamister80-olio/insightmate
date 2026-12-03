@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsightMate — Practice Viva Voce</title>
+<link rel="icon" href="assets/insightmate-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#006D6A; --green:#19A857; --lime:#A8E000; --mint:#E6F7F1;
+  --teal-dark:#004E4C; --ink:#14302F; --muted:#56706E; --bg:#F6FAF8; --card:#fff; --line:#D7E6E1;
+  --warn:#B3261E; --warn-soft:#FDECEA; --amber:#B26A00; --amber-soft:#FFF4E0; --radius:16px;
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+button{font:inherit;cursor:pointer}
+a{color:var(--teal)}
+header.brand{background:#fff;border-bottom:1px solid var(--line)}
+.brand-inner{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand-inner img{height:46px;width:auto;display:block}
+.brand-tag{font-weight:700;color:var(--teal);font-size:14px;text-align:right;line-height:1.3}
+.brand-tag span{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.wave{display:block;width:100%;height:18px;background:var(--mint)}
+main{max-width:980px;margin:0 auto;padding:22px 16px 64px}
+.steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.step{flex:1;min-width:90px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.step i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.step.done i{background:var(--teal)} .step.on i{background:linear-gradient(90deg,var(--green),var(--lime))} .step.on{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em;font-weight:800}
+h2{font-size:22px;margin:0 0 12px;font-weight:800}
+h3{font-size:17px;margin:18px 0 8px;font-weight:800}
+.lede{color:var(--muted);margin:0 0 18px}
+.eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:6px}
+label.field{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c5d6d1;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.btn{border:0;border-radius:999px;padding:11px 22px;font-weight:800;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal-dark)}
+.btn.lime{background:var(--lime);color:var(--ink)} .btn.lime:hover{background:#97cc00}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.small{padding:7px 14px;font-size:14px}
+.btn.rec{background:var(--green)} .btn.rec.live{background:var(--warn)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--teal)}
+.pick{display:grid;gap:10px;margin-top:6px}
+.pick.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.opt{display:flex;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--teal);background:var(--mint)}
+.opt input{margin-top:5px;accent-color:var(--teal)}
+.opt b{display:block} .opt small{color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:26px;background:var(--teal);color:#fff;border-radius:12px;padding:6px 14px;min-width:96px;text-align:center}
+.timer.over{background:var(--warn)} .timer.paused{background:#8aa6a2}
+.timer-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.vitals{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.vital{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfdfc}
+.vital span{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.vital b{font-size:20px}
+.vital.flag{border-color:#e7b4ae;background:var(--warn-soft)} .vital.flag b{color:var(--warn)}
+.case-sheet p{margin:6px 0}
+.bubble{display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:16px 18px;margin:10px 0 16px}
+.bubble.examiner{background:var(--mint);border-left:6px solid var(--teal)}
+.bubble.coach{background:#fff;border:1.5px solid var(--green);box-shadow:0 2px 0 var(--mint)}
+.bubble .who{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+.bubble .q{font-size:19px;font-weight:700;line-height:1.4}
+.avatar{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--green),var(--lime));display:grid;place-items:center}
+.avatar svg{width:26px;height:26px}
+.probe{margin-top:10px;font-size:15px;border-top:1px dashed #9cc7bd;padding-top:10px}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--line);color:var(--ink)}
+.pill.teal{background:var(--teal);color:#fff} .pill.lime{background:var(--lime)} .pill.amber{background:var(--amber-soft);color:var(--amber)}
+.hint{font-size:13px;color:var(--muted)}
+.meter{height:10px;width:160px;background:var(--line);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .08s}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid var(--mint);border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{background:var(--amber-soft);border:1px solid #f0cf94;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.notice.ok{background:var(--mint);border-color:#9fd8c3}
+.notice.err{background:var(--warn-soft);border-color:#e7b4ae}
+/* annotated transcript */
+.tx{background:#fbfdfc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;line-height:2.1}
+.tx .w{border-radius:4px;padding:1px 1px}
+.tx .uw{background:repeating-linear-gradient(45deg,#e4ebe9,#e4ebe9 4px,#f3f6f5 4px,#f3f6f5 8px);color:#8aa;letter-spacing:-1px}
+.tx .pw{font-weight:800;border-bottom:3px solid var(--lime)}
+.tx .tw{border-bottom:2px dotted var(--teal)}
+.tx .tw.bad{text-decoration:underline wavy var(--warn);text-underline-offset:4px;border-bottom:0}
+.tx .hl{background:#efffc4}
+.pz{font-weight:800;padding:0 2px}
+.pz.boundary{color:var(--green)} .pz.mid{color:var(--warn)} .pz.hesitation{color:var(--amber)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.legend b{font-weight:800}
+.issue{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:#fff}
+.issue.focus{border-color:var(--green)}
+.issue h4{margin:0 0 6px;font-size:17px}
+.issue .ev{margin:6px 0}
+.issue .why{color:var(--muted);font-size:15px;margin:6px 0}
+.drill{background:var(--mint);border-radius:12px;padding:14px 16px;margin-top:12px}
+.drill .target{font-size:20px;font-weight:700;line-height:1.6}
+.drill .target .sep{color:var(--green);font-weight:800;padding:0 4px}
+.drill .target .em{font-weight:900;border-bottom:3px solid var(--lime)}
+.drill .syl{font-size:24px;font-weight:800;letter-spacing:.02em;margin:4px 0 8px}
+.drill .syl b{color:var(--teal);font-size:28px}
+.result-notes{margin:8px 0 0;padding-left:18px}
+.result-notes li{margin:3px 0}
+.success{color:var(--green);font-weight:800}
+details.more summary{cursor:pointer;font-weight:700;color:var(--teal)}
+table.grid{width:100%;border-collapse:collapse;font-size:14px}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.grid thead th{background:var(--teal);color:#fff}
+table.rubric{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+table.rubric th,table.rubric td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+table.rubric thead th{background:var(--teal);color:#fff;font-weight:700}
+table.rubric thead th:first-child{border-top-left-radius:10px} table.rubric thead th:last-child{border-top-right-radius:10px}
+table.rubric td.crit{font-weight:800;width:22%} table.rubric td.crit small{display:block;font-weight:600;color:var(--muted)}
+.lvl{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:13px;line-height:1.4;color:var(--ink)}
+.lvl:hover{border-color:var(--teal)}
+.lvl.sel{background:var(--mint);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.lvl.sug{border-style:dashed;border-color:var(--green)}
+.rubric-wrap{overflow-x:auto}
+.nation{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.nat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.nat .g{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+.nat b{display:block;margin-bottom:4px}
+.nat ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.nat li.ok::marker{content:"✓  ";color:var(--green)} .nat li.work::marker{content:"→  ";color:var(--warn)}
+.nat li.info::marker{content:"•  ";color:var(--muted)} .nat li.ai::marker{content:"✦  ";color:var(--teal)}
+.score-hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.score-ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:28px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:minmax(140px,240px) 1fr 60px;gap:10px;align-items:center;font-size:14px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green),var(--lime))}
+.qblock{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.qblock:first-of-type{border-top:0;margin-top:0;padding-top:0}
+footer{max-width:980px;margin:0 auto;padding:0 16px 32px;font-size:12px;color:var(--muted)}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){
+  h1{font-size:24px} .card{padding:18px} .bar-row{grid-template-columns:1fr 60px} .bar-row .bar{grid-column:1/-1;order:3}
+  table.rubric,table.rubric tbody,table.rubric tr,table.rubric td{display:block;width:100%}
+  table.rubric thead{display:none} table.rubric td.crit{width:100%;background:var(--mint)}
+  .brand-tag{text-align:left}
+}
+@media print{
+  body{background:#fff} .no-print,.steps{display:none!important} .card{border:0;padding:0 0 12px} main{padding-top:12px}
+  header.brand,.wave{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+    <img src="assets/insightmate-logo.png" alt="InsightMate">
+    <div class="brand-tag">Practice viva voce<span>Oral proficiency coach</span></div>
+  </div>
+</header>
+<svg class="wave" id="wave" preserveAspectRatio="none" aria-hidden="true"></svg>
+<main id="app" aria-live="polite"></main>
+<footer>InsightMate is a practice tool, not a formal assessment. Sample cases, vocabulary lists and rubric are drafts for demonstration. Do not enter real patient information.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.53.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js" defer></script>
+<script src="config.js" defer></script>
+<script src="content.js" defer></script>
+<script src="js/prompt.js" defer></script>
+<script src="js/audio.js" defer></script>
+<script src="js/speech.js" defer></script>
+<script src="js/analysis.js" defer></script>
+<script src="js/coach.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
