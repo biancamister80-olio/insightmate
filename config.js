@@ -6,7 +6,7 @@
 window.IM_CONFIG = {
   // URL of your Cloudflare Worker, e.g. "https://insightmate-proxy.b-mister.workers.dev"
   // Leave empty to run in Demo mode only (no microphone analysis, no AI).
-  proxyUrl: "",
+  proxyUrl: "https://insightmate-proxy.b-mister.workers.dev",
 
   // Speech recognition / pronunciation-assessment locale.
   // "en-AU" = Australian English model (accuracy, phoneme and word timing data).
