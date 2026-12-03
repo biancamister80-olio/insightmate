@@ -4,10 +4,11 @@ InsightMate runs a practice viva voce. Students read a case and answer the exami
 
 - **Thought groups and pauses.** Are pauses at phrase and clause boundaries, or inside phrases? Are any stretches too long for a listener to process?
 - **Prominence.** Does a key word stand out in each thought group, or is the delivery flat?
-- **Word stress and sounds on discipline terms.** For example, ta·chy·**CAR**·di·a.
+- **Word stress on discipline terms.** For example, ta·chy·**CAR**·di·a.
+- **The peak vowel.** This is the vowel of the stressed syllable in each thought group's prominent word. It is the **only** sound-level (segmental) feature InsightMate gives feedback on.
 - **Discipline vocabulary**, using Nation's aspects of productive word knowledge.
 
-InsightMate **never guesses** what a student said. If the speech recogniser is unsure about any stretch, that stretch is hidden (▒▒▒) and InsightMate asks the student to say it again. If the repeat still can't be understood, the student types what they meant and says it once more. InsightMate then compares what the student intended with what it heard, which shows exactly which sounds or which stress pattern caused the breakdown.
+InsightMate **never guesses** what a student said. If the speech recogniser is unsure about any stretch, that stretch is hidden (▒▒▒) and InsightMate asks the student to say it again. If the repeat still can't be understood, the student types what they meant and says it once more. InsightMate then compares what the student intended with what it heard, which shows which word caused the breakdown. Feedback on that word is limited to its word stress and, if it was the prominent word, its peak vowel.
 
 There are two modes:
 
@@ -66,7 +67,7 @@ Without this step, InsightMate still works using its rule-based feedback. The AI
 You can do all of this in the browser, without installing anything.
 
 1. Sign up at <https://dash.cloudflare.com> (the free plan is enough).
-2. Go to **Workers & Pages → Create → Create Worker**. Name it `insightmate-proxy` and click **Deploy**.
+2. Go to **Compute → Workers & Pages → Create application**. Choose the **Hello World** Worker starter (not "Import a repository" or "Upload static files"). Name it `insightmate-proxy` and click **Deploy**.
 3. Click **Edit code**. Delete the sample code, paste the entire contents of `worker/worker.js` and click **Deploy**.
 4. Go to **Settings → Variables and Secrets** and add the following. Use type **Secret** for the keys and the access code.
 
@@ -108,7 +109,7 @@ Everything you are likely to change is in `content.js`:
 - **`IM_RUBRIC`.** The draft oral-proficiency rubric (5 criteria × 4 levels).
 - **`demo`** answers. These are only used in Demo mode; the markup is explained in the file.
 
-The coaching approach (priorities, tone, Nation framing) is set in `js/prompt.js`. Detection thresholds (pause length, confidence cut-offs, what counts as "flat") are in `config.js` and can be tuned during the sandpit phase.
+The coaching approach (priorities, tone, Nation framing) is set in `js/prompt.js`. Detection thresholds (pause length, confidence cut-offs, what counts as "flat", the peak-vowel accuracy cut-off) are in `config.js` and can be tuned during the sandpit phase.
 
 ---
 
@@ -124,6 +125,7 @@ The coaching approach (priorities, tone, Nation framing) is set in `js/prompt.js
 ## Known limitations (check these during the sandpit)
 
 - **Prominence detection** uses pitch, loudness and duration measured in the browser. It works best with a headset in a quiet room. Background noise and an open laptop microphone reduce accuracy.
+- **Peak vowels** are only judged when the thought group has a clear prominent word, its stressed syllable is clear, and Azure returns phoneme timings. Otherwise nothing is said.
 - **Word stress** is only judged when syllable timings are available from Azure and the result is clear. Otherwise InsightMate says it "couldn't measure reliably" and does not judge.
 - **Clause boundaries** are inferred from Azure's punctuation and simple grammatical cues, so occasionally a natural pause may be flagged, or a problem pause missed.
 - **Speech recognition** is less accurate for some accents. Because of this, unclear stretches are always turned into clarification requests rather than interpreted. Track how often clarification is triggered for different speaker groups during piloting.

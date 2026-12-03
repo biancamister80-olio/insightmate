@@ -25,21 +25,21 @@ window.IM_RUBRIC = {
         "Pauses mostly at phrase and clause boundaries; groups are a manageable length.",
         "Consistently chunks information into clear thought groups that guide the listener."
       ]},
-    { id: "prominence", name: "Prominence & intonation",
-      basis: "Pitch/loudness/length contrast within groups; focus on new or key information",
+    { id: "prominence", name: "Prominence & peak vowels",
+      basis: "Pitch/loudness/length contrast within groups; clarity of the peak vowel in each prominent word",
       descriptors: [
-        "Little pitch or loudness contrast; key information is not highlighted.",
-        "Some prominence, but often on less important words or missing in longer groups.",
-        "Key information is usually made prominent; intonation supports meaning.",
-        "Prominence is used strategically to signal priority, contrast and urgency."
+        "Little pitch or loudness contrast; key information is not highlighted, or peak vowels are unclear.",
+        "Some prominence, but often missing in longer groups; peak vowels sometimes unclear.",
+        "Key information is usually prominent, with clear, sustained peak vowels.",
+        "Prominence and clear peak vowels are used strategically to signal priority, contrast and urgency."
       ]},
-    { id: "intelligibility", name: "Intelligibility of sounds & word stress",
+    { id: "intelligibility", name: "Intelligibility & word stress",
       basis: "Unclear words needing clarification; word-stress placement on discipline terms",
       descriptors: [
         "Several words cannot be understood without repetition.",
         "Occasional words need clarification; some misplaced word stress on key terms.",
         "Almost all words understood first time; key terms carry correct stress.",
-        "Fully intelligible; discipline terms consistently accurate in sound and stress."
+        "Fully intelligible; discipline terms consistently carry correct word stress."
       ]},
     { id: "vocab", name: "Discipline-specific vocabulary (Nation)",
       basis: "Spoken form, word parts, form–meaning, collocation and grammatical use of target terms",
@@ -80,7 +80,8 @@ window.IM_BINDING_WORDS = new Set(("a an the of to in on at for with by from his
    questions[].register: "clinical" (examiner/clinician listener) or "lay" (patient/family listener).
    questions[].demo: scripted answer used in Demo mode only. Markup:
      |  short pause   ||  long pause   ^word  prominent   ?word  unclear (low confidence)
-     word@k  stress realised on syllable k   ~  start of a flat (monotone) group            */
+     word@k  stress realised on syllable k   ~  start of a flat (monotone) group
+     word%v>x  peak vowel /v/ realised unclearly (closer to /x/)   word%v  peak vowel clear       */
 window.IM_CASES = [
   {
     id: "sepsis-postop",
@@ -169,7 +170,7 @@ window.IM_CASES = [
           "Considers differentials (bleeding/hypovolaemia, pneumonia/atelectasis, PE)",
           "Explains the pathophysiology connecting cues to the conclusion"
         ],
-        demo: "I think Graham has ^sepsis | because of the fever, | the tachycardia and the low blood pressure. | ~ It could be from an anastomotic leak causing peritonitis. || Other possibilities are ^bleeding | or a pulmonary embolism." },
+        demo: "I think Graham has ^sepsis%e>ɪ | because of the fever, | the tachycardia and the low blood pressure. | ~ It could be from an anastomotic leak causing peritonitis. || Other possibilities are ^bleeding | or a pulmonary embolism." },
       { id: "q3", register: "clinical", listener: "Medical officer (phone handover)", timeSec: 180,
         prompt: "Escalate your concerns to the medical officer. Give me your handover as if I am the doctor on the phone.",
         probe: "What exactly are you asking the doctor to do, and by when?",
@@ -194,7 +195,7 @@ window.IM_CASES = [
           "Keeps nil by mouth in anticipation of surgical review",
           "Manages pain and reassures patient"
         ],
-        demo: "I would follow the ^sepsis pathway. | I would take blood | cultures before the antibiotics | and give IV ^fluids as ordered. | I will monitor his urine output | and do observations every fifteen ^minutes." },
+        demo: "I would follow the ^sepsis pathway. | I would take blood | cultures before the antibiotics | and give IV ^fluids%uː>ʊ as ordered. | I will monitor his urine output | and do observations every fifteen ^minutes." },
       { id: "q5", register: "lay", listener: "Graham's wife (family member)", timeSec: 180,
         prompt: "Graham's wife asks you what is going on. How do you respond, and which professional standards guide your practice in this situation?",
         probe: "What must you document, and when?",
@@ -243,7 +244,7 @@ window.IM_CASES = [
         forms: [{ w: "diaphoresis", pos: "noun", syllables: ["di","a","pho","re","sis"], stress: 3 }],
         parts: "dia- (through) + phor (carry) + -etic", lay: ["sweaty","sweating a lot"], collocations: ["pale and diaphoretic"] },
       { term: "renal", model: "Her renal function is reduced.", syllables: ["re","nal"], stress: 0, pos: "adjective", forms: [],
-        parts: "ren (kidney) + -al", lay: ["kidney"], collocations: ["renal function","chronic kidney disease"] }
+        parts: "ren (kidney) + -al", lay: ["kidneys"], collocations: ["renal function"] }
     ],
     questions: [
       { id: "q1", register: "clinical", listener: "Examiner (clinical educator)", timeSec: 150,
@@ -285,7 +286,7 @@ window.IM_CASES = [
 
 /* Nation (2013) — nine aspects of word knowledge, productive (oral) side */
 window.IM_NATION = [
-  { id: "spoken",   group: "Form",    name: "Spoken form",               q: "Can the student pronounce the word intelligibly, with correct word stress?" },
+  { id: "spoken",   group: "Form",    name: "Spoken form",               q: "Correct word stress on the term, and a clear peak vowel when it is the prominent word?" },
   { id: "written",  group: "Form",    name: "Written form",              q: "Not assessed in oral mode (shown for completeness)." },
   { id: "parts",    group: "Form",    name: "Word parts",                q: "Does the student use the right affixes / word-family member?" },
   { id: "formMean", group: "Meaning", name: "Form and meaning",          q: "Does the student produce the discipline term to express the meaning?" },

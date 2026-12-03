@@ -4,7 +4,7 @@
    Keys live only in the Cloudflare Worker (see README.md, Step 3).
    ===================================================================== */
 window.IM_CONFIG = {
-  // URL of your Cloudflare Worker, e.g. "https://insightmate-proxy.b-mister.workers.dev"
+  // URL of your Cloudflare Worker, e.g. "https://insightmate-proxy.yourname.workers.dev"
   // Leave empty to run in Demo mode only (no microphone analysis, no AI).
   proxyUrl: "https://insightmate-proxy.b-mister.workers.dev",
 
@@ -26,7 +26,9 @@ window.IM_CONFIG = {
     longPauseSec: 1.0,       // silence ≥ this = a long pause / hesitation
     unclearConfidence: 0.55, // word recognition confidence below this = "unclear" → ask, don't guess
     unclearAccuracy: 30,     // pronunciation accuracy below this = "unclear"
-    lowAccuracy: 60,         // target-term accuracy below this = pronunciation issue
+    lowAccuracy: 60,         // word accuracy below this = "hardest word to recognise" in the clarification path
+    peakVowelAccuracy: 60,   // peak vowel (stressed vowel of a thought group's prominent word) below this = feedback.
+                             // The peak vowel is the ONLY segmental feature InsightMate gives feedback on.
     longGroupWords: 12,      // a thought group longer than this is hard for a listener to process
     longGroupSec: 4.5,
     flatSemitones: 2.0,      // pitch range within a group below this (and…)
